@@ -1,7 +1,6 @@
-// language: JSON, file: server/railway.json
 {
   "$schema": "https://railway.com/railway.schema.json",
-  "build": { "builder": "NIXPACKS" },
+  "build": { "builder": "RAILPACK" },
   "deploy": {
     "startCommand": "node server.js",
     "overlapSeconds": 0,
