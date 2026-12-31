@@ -1,4 +1,3 @@
-// language: JSON, file: package.json (repo root)
 {
   "name": "yt-remote-server",
   "version": "1.0.0",
