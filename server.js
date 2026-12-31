@@ -1,5 +1,5 @@
-// language: JavaScript (Node 20), file: server/server.js
-// YT Remote C2 — raw WebSocket (/client) for Android, Socket.IO (/admin) for the panel, REST for the panel.
+// language: JavaScript (Node 20), file: server.js (repo root)
+// YT Remote C2 — raw WS /client (Android), Socket.IO /admin (panel), REST /api/*
 const express = require('express');
 const http = require('http');
 const path = require('path');
@@ -40,7 +40,11 @@ db.exec(`
 // ----- http / static
 const app = express();
 app.use(express.json({ limit: '60mb' }));
-app.use(express.static(path.join(__dirname, 'public')));
+
+// panel: index.html repo root theke serve (public/ folder nai)
+app.get(['/', '/index.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 app.use('/uploads', express.static(UPLOAD_DIR));
 
 const server = http.createServer(app);
