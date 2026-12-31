@@ -1,4 +1,3 @@
-// language: JSON, file: server/package.json
 {
   "name": "yt-remote-server",
   "version": "1.0.0",
